@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancha Libre - Mis Alquileres</title>
+    <link rel="icon" type="image/png" href="../assets/ICONO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+    <!-- APP LAYOUT -->
+    <div id="app-layout" class="view active fade-in">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo" style="text-decoration: none; color: white;">
+                    <img src="../assets/ICONO.png" alt="Icono" class="brand-icon" onerror="this.style.display='none'">
+                    <span>Cancha Libre</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="ph ph-magnifying-glass"></i>
+                            Buscar Canchas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="alquileres.html" class="nav-item active">
+                            <i class="ph ph-calendar-blank"></i>
+                            Mis Alquileres
+                        </a>
+                    </li>
+                    <li>
+                        <a href="perfil.html" class="nav-item">
+                            <i class="ph ph-user"></i>
+                            Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="logout-btn" id="logout-btn">
+                    <i class="ph ph-sign-out"></i>
+                    Cerrar sesión
+                </a>
+                <a href="perfil.html" class="user-info" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.8rem; padding: 4px; border-radius: 8px; transition: 0.2s;">
+                    <div class="avatar">JD</div>
+                    <div class="user-details">
+                        <span class="user-name">Juan Doe</span>
+                        <span class="user-role">Jugador Habitual</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <a href="https://www.google.com/maps/search/?api=1&query=Complejo+Deportivo+Norte+Bogota" target="_blank" class="location-badge" style="text-decoration: none;">
+                    <i class="ph ph-map-pin"></i>
+                    <span>Complejo Deportivo Norte - Bogotá</span>
+                </a>
+                <div class="topbar-actions">
+                    <div class="notification-wrapper" style="position: relative;">
+                        <button class="notification-btn" id="notification-bell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="notif-badge"></span>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="notif-dropdown" id="notif-dropdown">
+                            <div class="notif-header">
+                                <span>Notificaciones</span>
+                                <button id="mark-all-read">Marcar todo</button>
+                            </div>
+                            <div class="notif-list" id="notif-list">
+                                <div class="notif-item unread">
+                                    <div class="notif-icon bg-success" style="background: #dcfce7; color: #166534;"><i class="ph ph-plus-circle"></i></div>
+                                    <div class="notif-body">
+                                        <p style="font-size: 0.85rem; margin-bottom: 2px;"><strong>Nueva Cancha:</strong> Cancha Sintética B ya disponible.</p>
+                                        <span style="font-size: 0.75rem; color: #94a3b8;">Hace 5 min</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-icon bg-warning" style="background: #fef9c3; color: #854d0e;"><i class="ph ph-wrench"></i></div>
+                                    <div class="notif-body">
+                                        <p style="font-size: 0.85rem; margin-bottom: 2px;"><strong>Mantenimiento:</strong> Cancha Pro Test estará cerrada hoy.</p>
+                                        <span style="font-size: 0.75rem; color: #94a3b8;">Hace 2 horas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- RENTALS VIEW -->
+                <section id="rentals-view" class="page-view active">
+                    <div class="page-header">
+                        <h2>Mis Alquileres</h2>
+                        <p>Historial completo de tus reservas y alquileres.</p>
+                    </div>
+
+                    <div class="features-tabs">
+                        <button class="tab-btn active">Próximos</button>
+                        <button class="tab-btn">Historial Pasado</button>
+                        <button class="tab-btn">Cancelados</button>
+                    </div>
+
+                    <div class="section-container fade-in">
+                        <div class="table-container">
+                            <table class="rentals-table full-width">
+                                <thead>
+                                    <tr>
+                                        <th>ESTADO</th>
+                                        <th>FECHA Y HORA</th>
+                                        <th>CANCHA ESTADIO</th>
+                                        <th>DURACIÓN</th>
+                                        <th>VALOR TOTAL</th>
+                                        <th>ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="user-all-rentals-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <img src="../assets/ICONO.png" alt="Logo">
+                            <span>Cancha Libre</span>
+                        </div>
+                        <p class="copyright">&copy; 2026 Cancha Libre. Todos los derechos reservados.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Términos</a>
+                        <a href="#">Privacidad</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="https://wa.me/573219749096" target="_blank" class="social-icon"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container"></div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
+

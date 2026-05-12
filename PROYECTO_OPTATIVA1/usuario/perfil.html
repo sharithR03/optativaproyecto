@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancha Libre - Mi Perfil</title>
+    <link rel="icon" type="image/png" href="../assets/ICONO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+    <!-- APP LAYOUT -->
+    <div id="app-layout" class="view active fade-in">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo" style="text-decoration: none; color: white;">
+                    <img src="../assets/ICONO.png" alt="Icono" class="brand-icon" onerror="this.style.display='none'">
+                    <span>Cancha Libre</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="ph ph-magnifying-glass"></i>
+                            Buscar Canchas
+                        </a>
+                    </li>
+                    <li>
+                        <a href="alquileres.html" class="nav-item">
+                            <i class="ph ph-calendar-blank"></i>
+                            Mis Alquileres
+                        </a>
+                    </li>
+                    <li>
+                        <a href="perfil.html" class="nav-item active">
+                            <i class="ph ph-user"></i>
+                            Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="logout-btn" id="logout-btn">
+                    <i class="ph ph-sign-out"></i>
+                    Cerrar sesión
+                </a>
+                <a href="perfil.html" class="user-info" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.8rem; padding: 4px; border-radius: 8px; transition: 0.2s;">
+                    <div class="avatar">JD</div>
+                    <div class="user-details">
+                        <span class="user-name">Juan Doe</span>
+                        <span class="user-role">Jugador Habitual</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <a href="https://www.google.com/maps/search/?api=1&query=Complejo+Deportivo+Norte+Bogota" target="_blank" class="location-badge" style="text-decoration: none;">
+                    <i class="ph ph-map-pin"></i>
+                    <span>Complejo Deportivo Norte - Bogotá</span>
+                </a>
+                <div class="topbar-actions">
+                    <div class="notification-wrapper" style="position: relative;">
+                        <button class="notification-btn" id="notification-bell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="notif-badge"></span>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div class="notif-dropdown" id="notif-dropdown">
+                            <div class="notif-header">
+                                <span>Notificaciones</span>
+                                <button id="mark-all-read">Marcar todo</button>
+                            </div>
+                            <div class="notif-list" id="notif-list">
+                                <div class="notif-item unread">
+                                    <div class="notif-icon bg-success" style="background: #dcfce7; color: #166534;"><i class="ph ph-plus-circle"></i></div>
+                                    <div class="notif-body">
+                                        <p style="font-size: 0.85rem; margin-bottom: 2px;"><strong>Nueva Cancha:</strong> Cancha Sintética B ya disponible.</p>
+                                        <span style="font-size: 0.75rem; color: #94a3b8;">Hace 5 min</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-icon bg-warning" style="background: #fef9c3; color: #854d0e;"><i class="ph ph-wrench"></i></div>
+                                    <div class="notif-body">
+                                        <p style="font-size: 0.85rem; margin-bottom: 2px;"><strong>Mantenimiento:</strong> Cancha Pro Test estará cerrada hoy.</p>
+                                        <span style="font-size: 0.75rem; color: #94a3b8;">Hace 2 horas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- PROFILE VIEW -->
+                <section id="profile-view" class="page-view active">
+                    <div class="page-header">
+                        <h2>Mi Perfil</h2>
+                        <p>Configura tu cuenta y preferencias de contacto.</p>
+                    </div>
+
+                    <div class="profile-layout fade-in">
+                        <div class="profile-sidebar">
+                            <div class="profile-card">
+                                <div class="profile-avatar-large" id="profile-avatar-preview">JD</div>
+                                <h3 id="display-name">Juan Doe</h3>
+                                <p class="text-muted" id="display-role">Jugador Habitual</p>
+                                <input type="file" id="profile-image-input" style="display: none;" accept="image/*">
+                                <button class="btn btn-outline btn-block mt-3" onclick="document.getElementById('profile-image-input').click()">
+                                    <i class="ph ph-camera"></i> Cambiar Foto
+                                </button>
+                            </div>
+                            <div class="account-stats mt-4">
+                                <div class="stat">
+                                    <span class="stat-value">12</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">3</span>
+                                    <span class="stat-label">Canchas Fav</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-settings form-card">
+                            <h3>Información Personal</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label>Nombre Completo</label>
+                                    <input type="text" id="profile-nombre" value="Juan Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Correo Electrónico</label>
+                                    <input type="email" id="profile-email" value="demo@correo.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Teléfono de Contacto</label>
+                                    <input type="tel" id="profile-telefono" value="+57 300 123 4567">
+                                </div>
+
+                                <h3 class="mt-4">Preferencias</h3>
+                                <div class="preferences-list">
+                                    <label class="toggle-switch">
+                                        <div class="toggle-text">
+                                            <strong>Notificaciones por SMS</strong>
+                                            <span>Recibe recordatorios de tus reservas</span>
+                                        </div>
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <label class="toggle-switch">
+                                        <div class="toggle-text">
+                                            <strong>Correos Promocionales</strong>
+                                            <span>Enterate de descuentos en canchas</span>
+                                        </div>
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="form-actions right">
+                                    <button type="button" class="btn btn-primary" id="save-profile-btn">Guardar
+                                        Cambios</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <img src="../assets/ICONO.png" alt="Logo">
+                            <span>Cancha Libre</span>
+                        </div>
+                        <p class="copyright">&copy; 2026 Cancha Libre. Todos los derechos reservados.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Términos</a>
+                        <a href="#">Privacidad</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="https://wa.me/573219749096" target="_blank" class="social-icon"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container"></div>
+
+    <script src="../js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const profileForm = document.getElementById('profile-form');
+            const saveBtn = document.getElementById('save-profile-btn');
+            const imageInput = document.getElementById('profile-image-input');
+            const avatarPreview = document.getElementById('profile-avatar-preview');
+            const displayName = document.getElementById('display-name');
+            const displayRole = document.getElementById('display-role');
+
+            // Load profile data
+            fetch('../backend/profile.php')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        const data = result.data;
+                        document.getElementById('profile-nombre').value = data.nombre || '';
+                        document.getElementById('profile-email').value = data.email || '';
+                        document.getElementById('profile-telefono').value = data.telefono || '';
+                        displayName.textContent = data.nombre || 'Usuario';
+                        displayRole.textContent = data.rol === 'admin' ? 'Administrador' : 'Jugador Habitual';
+
+                        if (data.imagen) {
+                            avatarPreview.innerHTML = `<img src="../${data.imagen}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                        } else {
+                            const initials = data.nombre ? data.nombre.split(' ').map(n => n[0]).join('').toUpperCase() : 'U';
+                            avatarPreview.textContent = initials.substring(0, 2);
+                        }
+                    }
+                });
+
+            // Image preview
+            imageInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        avatarPreview.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                    };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+
+            // Save profile
+            saveBtn.addEventListener('click', function() {
+                const formData = new FormData();
+                formData.append('nombre', document.getElementById('profile-nombre').value);
+                formData.append('email', document.getElementById('profile-email').value);
+                formData.append('telefono', document.getElementById('profile-telefono').value);
+                
+                if (imageInput.files[0]) {
+                    formData.append('imagen', imageInput.files[0]);
+                }
+
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> Guardando...';
+
+                fetch('../backend/profile.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        showToast('Perfil actualizado con éxito', 'success');
+                        displayName.textContent = document.getElementById('profile-nombre').value;
+                        // Refresh sidebar info if possible
+                        const sidebarName = document.querySelector('.sidebar .user-name');
+                        if (sidebarName) sidebarName.textContent = displayName.textContent;
+                    } else {
+                        showToast(result.message || 'Error al actualizar', 'error');
+                    }
+                })
+                .catch(error => {
+                    showToast('Error de conexión', 'error');
+                })
+                .finally(() => {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = 'Guardar Cambios';
+                });
+            });
+
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.innerHTML = `
+                    <div class="toast-content">
+                        <i class="ph ph-${type === 'success' ? 'check-circle' : 'info'}"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.classList.add('show');
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                        setTimeout(() => toast.remove(), 300);
+                    }, 3000);
+                }, 100);
+            }
+        });
+    </script>
+</body>
+
+</html>
+

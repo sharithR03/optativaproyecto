@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancha Libre - Reservas</title>
+    <link rel="icon" type="image/png" href="../assets/ICONO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        /* Filter pills */
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-pill {
+            padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+            border: 1px solid #e2e8f0; background: white; cursor: pointer;
+            transition: all 0.15s ease; display: flex; align-items: center; gap: 6px;
+        }
+        .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* Stats bar */
+        .tickets-stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+        .stat-chip {
+            background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 18px;
+            display: flex; align-items: center; gap: 10px; font-size: 0.85rem;
+        }
+        .stat-chip .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .stat-chip .stat-value { font-weight: 700; font-size: 1rem; }
+
+        /* Action buttons in table */
+        .btn-confirm-ticket {
+            background: #22c55e; color: white; border: none; padding: 5px 12px;
+            border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+            transition: 0.15s; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-confirm-ticket:hover { background: #16a34a; }
+        .btn-invoice {
+            background: #6366f1; color: white; border: none; padding: 5px 12px;
+            border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+            transition: 0.15s; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-invoice:hover { background: #4f46e5; }
+        .btn-cancel-ticket {
+            background: #f1f5f9; color: #64748b; border: none; padding: 5px 10px;
+            border-radius: 6px; font-size: 0.75rem; cursor: pointer; transition: 0.15s;
+        }
+        .btn-cancel-ticket:hover { background: #fef2f2; color: #ef4444; }
+        .actions-cell { display: flex; gap: 6px; align-items: center; }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.25s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: white; border-radius: 16px; padding: 28px;
+            width: 100%; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: scale(0.95) translateY(-10px); transition: all 0.25s ease;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h3 { margin: 0; font-size: 1.15rem; }
+        .close-modal { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; transition: 0.15s; display: flex; align-items: center; justify-content: center; }
+        .close-modal:hover { background: #f1f3f5; }
+
+        /* Confirm modal */
+        .confirm-modal .modal-content { max-width: 400px; text-align: center; }
+        .confirm-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .confirm-icon.danger { background: #fef2f2; }
+        .confirm-icon.danger i { font-size: 24px; color: #ef4444; }
+        .confirm-modal p { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; }
+        .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+        .confirm-actions .btn { min-width: 110px; }
+        .btn-danger { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+        .btn-danger:hover { background: #dc2626; }
+
+        /* ===== INVOICE MODAL ===== */
+        #invoice-modal .modal-content { max-width: 600px; padding: 0; overflow: hidden; }
+        .invoice-wrapper { padding: 32px; }
+        .invoice-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 20px;
+        }
+        .invoice-brand h2 { margin: 0 0 4px; font-size: 1.3rem; color: #1e293b; }
+        .invoice-brand p { margin: 0; color: #64748b; font-size: 0.8rem; }
+        .invoice-meta { text-align: right; }
+        .invoice-meta .invoice-number { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+        .invoice-meta p { margin: 2px 0; font-size: 0.8rem; color: #64748b; }
+        .invoice-status-badge {
+            display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem;
+            font-weight: 600; margin-top: 6px;
+        }
+        .invoice-status-badge.confirmed { background: #dcfce7; color: #16a34a; }
+        .invoice-status-badge.pending { background: #fef3c7; color: #d97706; }
+        .invoice-status-badge.played { background: #e2e8f0; color: #475569; }
+
+        .invoice-parties { display: flex; gap: 30px; margin-bottom: 24px; }
+        .invoice-party h4 { margin: 0 0 6px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; }
+        .invoice-party p { margin: 2px 0; font-size: 0.85rem; color: #1e293b; }
+
+        .invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .invoice-table th {
+            text-align: left; padding: 10px 12px; font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.5px; color: #94a3b8; border-bottom: 1px solid #e2e8f0;
+        }
+        .invoice-table td { padding: 12px; font-size: 0.85rem; border-bottom: 1px solid #f1f5f9; }
+        .invoice-table .text-right { text-align: right; }
+
+        .invoice-totals { border-top: 2px solid #e2e8f0; padding-top: 16px; }
+        .invoice-total-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.85rem; color: #64748b; }
+        .invoice-total-row.grand-total { font-size: 1.1rem; font-weight: 700; color: #1e293b; padding-top: 10px; border-top: 1px solid #e2e8f0; margin-top: 8px; }
+
+        .invoice-footer {
+            background: #f8fafc; padding: 16px 32px; border-top: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .invoice-footer p { margin: 0; font-size: 0.75rem; color: #94a3b8; }
+        .invoice-actions { display: flex; gap: 8px; }
+
+        /* Print styles */
+        @media print {
+            body * { visibility: hidden; }
+            #invoice-modal, #invoice-modal * { visibility: visible; }
+            #invoice-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 9999; }
+            #invoice-modal .modal-content { max-width: 100%; box-shadow: none; border-radius: 0; transform: none; }
+            .invoice-footer .invoice-actions, .close-modal { display: none !important; }
+            .modal-overlay { background: white !important; backdrop-filter: none !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="admin-layout" class="view active fade-in">
+        <aside class="sidebar admin-sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo" style="text-decoration: none; color: white;">
+                    <img src="../assets/ICONO.png" alt="Icono" class="brand-icon" onerror="this.style.display='none'">
+                    <span>Cancha Libre</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html" class="nav-item"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+                    <li><a href="inventario.html" class="nav-item"><i class="ph ph-cube"></i> Inventario (CRUD)</a></li>
+                    <li><a href="tickets.html" class="nav-item active"><i class="ph ph-ticket"></i> Reservas</a></li>
+                    <li><a href="configuracion.html" class="nav-item"><i class="ph ph-gear"></i> Configuración</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../login.html" class="logout-btn admin-logout-btn" id="admin-logout-btn">
+                    <i class="ph ph-sign-out"></i> Cerrar sesión
+                </a>
+                <a href="configuracion.html" class="user-info admin-user-info" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.8rem; padding: 4px; border-radius: 8px; transition: 0.2s;">
+                    <div class="avatar admin-avatar">AD</div>
+                    <div class="user-details">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role">Complejo Norte</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title"><h3>Panel de Control</h3></div>
+            </header>
+
+            <div class="pages-wrapper">
+                <section id="admin-tickets-view" class="page-view active">
+                    <div class="section-header align-start">
+                        <div class="page-header mb-0">
+                            <h2>Gestión de Reservas</h2>
+                            <p>Confirma reservas, genera facturas y administra los alquileres del complejo.</p>
+                        </div>
+                        <button class="btn btn-primary" id="open-add-ticket-modal"><i class="ph ph-plus"></i> Nueva Reserva</button>
+                    </div>
+
+                    <div class="tickets-stats" id="tickets-stats">
+                        <div class="stat-chip"><span class="stat-dot" style="background:#6366f1"></span><span>Total:</span><span class="stat-value" id="stat-total">0</span></div>
+                        <div class="stat-chip"><span class="stat-dot" style="background:#f59e0b"></span><span>Pendientes:</span><span class="stat-value" id="stat-pendiente">0</span></div>
+                        <div class="stat-chip"><span class="stat-dot" style="background:#22c55e"></span><span>Confirmadas:</span><span class="stat-value" id="stat-confirmada">0</span></div>
+                        <div class="stat-chip"><span class="stat-dot" style="background:#64748b"></span><span>Jugadas:</span><span class="stat-value" id="stat-jugada">0</span></div>
+                    </div>
+
+                    <div class="filter-pills mb-4" id="ticket-filters">
+                        <button class="filter-pill active" data-filter="Todos">Todos</button>
+                        <button class="filter-pill" data-filter="Pendiente">🟡 Pendiente</button>
+                        <button class="filter-pill" data-filter="Confirmada">🟢 Confirmada</button>
+                        <button class="filter-pill" data-filter="Jugada">⚪ Jugada</button>
+                        <button class="filter-pill" data-filter="Cancelada">🔴 Cancelada</button>
+                    </div>
+
+                    <div class="section-container">
+                        <div class="table-container">
+                            <table class="rentals-table full-width">
+                                <thead>
+                                    <tr>
+                                        <th>RESERVA</th>
+                                        <th>CLIENTE</th>
+                                        <th>CANCHA</th>
+                                        <th>FECHA</th>
+                                        <th>TOTAL</th>
+                                        <th>ESTADO</th>
+                                        <th>ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-all-tickets-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <img src="../assets/ICONO.png" alt="Logo">
+                            <span>Cancha Libre Admin</span>
+                        </div>
+                        <p class="copyright">&copy; 2026 Cancha Libre. Panel Administrativo.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Documentación</a>
+                        <a href="#">Seguridad</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="https://wa.me/573219749096" target="_blank" class="social-icon"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ADD TICKET MODAL -->
+    <div class="modal-overlay" id="add-ticket-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva Reserva</h3>
+                <button class="close-modal" id="close-ticket-modal-btn">&times;</button>
+            </div>
+            <form id="add-ticket-form">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="ticket-user" class="form-control" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;"></select>
+                </div>
+                <div class="form-group">
+                    <label>Cancha / Activo</label>
+                    <select id="ticket-cancha" class="form-control" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;"></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Fecha y Hora</label>
+                        <input type="datetime-local" id="ticket-fecha" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;">
+                    </div>
+                    <div class="form-group half">
+                        <label>Total ($)</label>
+                        <input type="number" id="ticket-total" required placeholder="50000">
+                    </div>
+                </div>
+                <div class="form-actions right mt-4">
+                    <button type="button" class="btn btn-outline" id="cancel-ticket-modal-btn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRM MODAL -->
+    <div class="modal-overlay confirm-modal" id="delete-ticket-modal">
+        <div class="modal-content">
+            <div class="confirm-icon danger"><i class="ph ph-x-circle"></i></div>
+            <h3>¿Cancelar esta reserva?</h3>
+            <p>La reserva pasará a estado "Cancelada". El cliente será notificado.</p>
+            <input type="hidden" id="delete-ticket-id">
+            <div class="confirm-actions">
+                <button class="btn btn-outline" id="cancel-delete-ticket-btn">Volver</button>
+                <button class="btn btn-danger" id="confirm-delete-ticket-btn">Sí, Cancelar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVOICE MODAL -->
+    <div class="modal-overlay" id="invoice-modal">
+        <div class="modal-content">
+            <div class="invoice-wrapper" id="invoice-body">
+                <div class="modal-header" style="margin-bottom:0">
+                    <span></span>
+                    <button class="close-modal" id="close-invoice-btn">&times;</button>
+                </div>
+                <div class="invoice-header">
+                    <div class="invoice-brand">
+                        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                            <img src="../assets/ICONO.png" alt="Cancha Libre" style="width:36px;height:36px;border-radius:8px;" onerror="this.style.display='none'">
+                            <h2 style="margin:0">Cancha Libre</h2>
+                        </div>
+                        <p>Complejo Deportivo Norte</p>
+                        <p>NIT: 900.123.456-7</p>
+                    </div>
+                    <div class="invoice-meta">
+                        <div class="invoice-number" id="inv-code">FACT-0000</div>
+                        <p>Fecha: <span id="inv-date">--</span></p>
+                        <span class="invoice-status-badge confirmed" id="inv-status-badge">Confirmada</span>
+                    </div>
+                </div>
+                <div class="invoice-parties">
+                    <div class="invoice-party">
+                        <h4>Cliente</h4>
+                        <p id="inv-client-name"><strong>---</strong></p>
+                        <p id="inv-client-email">---</p>
+                    </div>
+                    <div class="invoice-party">
+                        <h4>Reserva</h4>
+                        <p id="inv-reserva-code">---</p>
+                        <p id="inv-reserva-fecha">---</p>
+                    </div>
+                </div>
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Cancha</th>
+                            <th class="text-right">Cant.</th>
+                            <th class="text-right">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inv-items-body">
+                    </tbody>
+                </table>
+                <div class="invoice-totals">
+                    <div class="invoice-total-row"><span>Subtotal</span><span id="inv-subtotal">$0</span></div>
+                    <div class="invoice-total-row"><span>IVA (19%)</span><span id="inv-iva">$0</span></div>
+                    <div class="invoice-total-row grand-total"><span>TOTAL A PAGAR</span><span id="inv-grand-total">$0</span></div>
+                </div>
+            </div>
+            <div class="invoice-footer">
+                <p>Gracias por elegir Cancha Libre · Factura generada automáticamente</p>
+                <div class="invoice-actions">
+                    <button class="btn btn-outline" id="print-invoice-btn"><i class="ph ph-printer"></i> Imprimir</button>
+                    <button class="btn btn-primary" id="close-invoice-done-btn">Listo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="../js/script.js"></script>
+</body>
+</html>

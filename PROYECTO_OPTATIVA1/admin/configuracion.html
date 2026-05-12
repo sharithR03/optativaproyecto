@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancha Libre - Admin Config</title>
+    <link rel="icon" type="image/png" href="../assets/ICONO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+    <!-- ADMIN LAYOUT -->
+    <div id="admin-layout" class="view active fade-in">
+        <!-- SIDEBAR -->
+        <aside class="sidebar admin-sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo" style="text-decoration: none; color: white;">
+                    <img src="../assets/ICONO.png" alt="Icono" class="brand-icon" onerror="this.style.display='none'">
+                    <span>Cancha Libre</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="ph ph-squares-four"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="inventario.html" class="nav-item">
+                            <i class="ph ph-cube"></i>
+                            Inventario (CRUD)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tickets.html" class="nav-item">
+                            <i class="ph ph-ticket"></i>
+                            Tickets de Reserva
+                        </a>
+                    </li>
+                    <li>
+                        <a href="configuracion.html" class="nav-item active">
+                            <i class="ph ph-gear"></i>
+                            Configuración
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="logout-btn admin-logout-btn" id="admin-logout-btn">
+                    <i class="ph ph-sign-out"></i>
+                    Cerrar sesión
+                </a>
+                <a href="configuracion.html" class="user-info admin-user-info" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.8rem; padding: 4px; border-radius: 8px; transition: 0.2s;">
+                    <div class="avatar admin-avatar">AD</div>
+                    <div class="user-details">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role">Complejo Norte</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h3>Panel de Control</h3>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- SETTINGS VIEW -->
+                <section id="admin-settings-view" class="page-view active">
+                    <div class="page-header">
+                        <h2>Configuración Administrativa</h2>
+                        <p>Ajustes generales del sistema y parámetros operativos del complejo.</p>
+                    </div>
+
+                    <div class="profile-layout fade-in">
+                        <div class="form-card">
+                            <h3>Ajustes del Complejo</h3>
+                            <form id="admin-settings-form">
+                                <div class="form-group">
+                                    <label>Nombre del Complejo</label>
+                                    <input type="text" value="Complejo Deportivo Norte">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label>Hora de Apertura</label>
+                                        <input type="time" value="06:00">
+                                    </div>
+                                    <div class="form-group half">
+                                        <label>Hora de Cierre</label>
+                                        <input type="time" value="23:00">
+                                    </div>
+                                </div>
+
+                                <h3 class="mt-4">Gestión</h3>
+                                <div class="preferences-list">
+                                    <label class="toggle-switch">
+                                        <div class="toggle-text">
+                                            <strong>Aceptación Automática</strong>
+                                            <span>Aceptar tickets sin aprobación manual previa</span>
+                                        </div>
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="form-actions right">
+                                    <button type="button" class="btn btn-primary" onclick="showToast('Configuraciones guardadas', 'success')">Guardar Configuraciones</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <img src="../assets/ICONO.png" alt="Logo">
+                            <span>Cancha Libre Admin</span>
+                        </div>
+                        <p class="copyright">&copy; 2026 Cancha Libre. Panel Administrativo.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Documentación</a>
+                        <a href="#">Seguridad</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="https://wa.me/573219749096" target="_blank" class="social-icon"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="../js/script.js"></script>
+</body>
+</html>
+

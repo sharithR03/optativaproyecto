@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancha Libre - Admin Dashboard</title>
+    <link rel="icon" type="image/png" href="../assets/ICONO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+    <!-- ADMIN LAYOUT -->
+    <div id="admin-layout" class="view active fade-in">
+        <!-- SIDEBAR -->
+        <aside class="sidebar admin-sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo" style="text-decoration: none; color: white;">
+                    <img src="../assets/ICONO.png" alt="Icono" class="brand-icon" onerror="this.style.display='none'">
+                    <span>Cancha Libre</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="nav-item active">
+                            <i class="ph ph-squares-four"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="inventario.html" class="nav-item">
+                            <i class="ph ph-cube"></i>
+                            Inventario (CRUD)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tickets.html" class="nav-item">
+                            <i class="ph ph-ticket"></i>
+                            Tickets de Reserva
+                        </a>
+                    </li>
+                    <li>
+                        <a href="configuracion.html" class="nav-item">
+                            <i class="ph ph-gear"></i>
+                            Configuración
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="logout-btn admin-logout-btn" id="admin-logout-btn">
+                    <i class="ph ph-sign-out"></i>
+                    Cerrar sesión
+                </a>
+                <a href="configuracion.html" class="user-info admin-user-info" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.8rem; padding: 4px; border-radius: 8px; transition: 0.2s;">
+                    <div class="avatar admin-avatar">AD</div>
+                    <div class="user-details">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role">Complejo Norte</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h3>Panel de Control</h3>
+                </div>
+                <div class="topbar-actions admin-topbar-actions">
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Buscar reservas, clientes...">
+                    </div>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- DASHBOARD VIEW -->
+                <section id="admin-dashboard-view" class="page-view active">
+                    <h3 class="mb-4">Resumen General</h3>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Ingresos del Día</span>
+                                <div class="kpi-icon text-success bg-success-light"><i class="ph ph-currency-dollar"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-income">$0.00</div>
+                            <div class="kpi-subtitle positive">+0% vs ayer</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Canchas Totales</span>
+                                <div class="kpi-icon text-primary bg-primary-light"><i class="ph ph-browser"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-courts">0</div>
+                            <div class="kpi-subtitle text-muted">Añadidas en sistema</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Tickets Totales</span>
+                                <div class="kpi-icon text-warning bg-warning-light"><i class="ph ph-clock"></i></div>
+                            </div>
+                            <div class="kpi-value" id="kpi-tickets">0</div>
+                            <div class="kpi-subtitle text-muted">Histórico</div>
+                        </div>
+
+                        <div class="chart-card">
+                            <span class="kpi-title mb-3 block">Reservas de la Semana</span>
+                            <div class="css-bar-chart">
+                                <div class="y-axis">
+                                    <span>60</span><span>45</span><span>30</span><span>15</span><span>0</span>
+                                </div>
+                                <div class="chart-area">
+                                    <div class="bar-wrapper"><div class="bar" style="height: 25%;"></div><span>Lun</span></div>
+                                    <div class="bar-wrapper"><div class="bar" style="height: 30%;"></div><span>Mar</span></div>
+                                    <div class="bar-wrapper"><div class="bar" style="height: 15%;"></div><span>Mié</span></div>
+                                    <div class="bar-wrapper"><div class="bar" style="height: 45%;"></div><span>Jue</span></div>
+                                    <div class="bar-wrapper"><div class="bar" style="height: 60%;"></div><span>Vie</span></div>
+                                    <div class="bar-wrapper"><div class="bar" style="height: 85%;"></div><span>Sáb</span></div>
+                                    <div class="bar-wrapper"><div class="bar" style="height: 70%;"></div><span>Dom</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-container mt-4">
+                        <div class="section-header">
+                            <h3>Seguimiento de Operaciones</h3>
+                            <a href="tickets.html" class="btn-text">Ver todos</a>
+                        </div>
+                        <div class="table-container">
+                            <div class="table-title">
+                                <i class="ph ph-file-text"></i> Tickets Actuales
+                            </div>
+                            <table class="rentals-table full-width">
+                                <thead>
+                                    <tr>
+                                        <th>ID TICKET</th>
+                                        <th>CLIENTE</th>
+                                        <th>ACTIVO ALQUILADO</th>
+                                        <th>ESTADO</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-recent-tickets-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <img src="../assets/ICONO.png" alt="Logo">
+                            <span>Cancha Libre Admin</span>
+                        </div>
+                        <p class="copyright">&copy; 2026 Cancha Libre. Panel Administrativo.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Documentación</a>
+                        <a href="#">Seguridad</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="https://wa.me/573219749096" target="_blank" class="social-icon"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="../js/script.js"></script>
+</body>
+</html>
+

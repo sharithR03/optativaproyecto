@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancha Libre - Admin Inventario</title>
+    <link rel="icon" type="image/png" href="../assets/ICONO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/global.css">
+    <style>
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.25s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: white; border-radius: 16px; padding: 28px;
+            width: 100%; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: scale(0.95) translateY(-10px); transition: all 0.25s ease;
+        }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h3 { margin: 0; font-size: 1.15rem; }
+        .close-modal { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; transition: 0.15s; display: flex; align-items: center; justify-content: center; }
+        .close-modal:hover { background: #f1f3f5; }
+
+        /* ===== IMAGE UPLOAD ZONE ===== */
+        .upload-zone {
+            border: 2px dashed #d0d5dd; border-radius: 12px; padding: 20px;
+            text-align: center; cursor: pointer; transition: all 0.2s ease;
+            background: #fafbfc; position: relative; overflow: hidden;
+        }
+        .upload-zone:hover { border-color: var(--primary); background: #f0f7ff; }
+        .upload-zone.has-file { border-color: #22c55e; background: #f0fdf4; }
+        .upload-zone input[type="file"] {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0; cursor: pointer;
+        }
+        .upload-zone-content { pointer-events: none; }
+        .upload-zone-content i { font-size: 28px; color: #94a3b8; margin-bottom: 6px; display: block; }
+        .upload-zone.has-file .upload-zone-content i { color: #22c55e; }
+        .upload-zone-content p { margin: 0; font-size: 0.85rem; color: #64748b; }
+        .upload-zone-content .file-name { font-weight: 600; color: #1e293b; font-size: 0.9rem; }
+        .upload-zone-content .upload-hint { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+
+        /* ===== CONFIRM MODAL ===== */
+        .confirm-modal .modal-content { max-width: 400px; text-align: center; }
+        .confirm-icon { width: 56px; height: 56px; border-radius: 50%; background: #fef2f2; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .confirm-icon i { font-size: 24px; color: #ef4444; }
+        .confirm-modal h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .confirm-modal p { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; }
+        .confirm-actions { display: flex; gap: 10px; justify-content: center; }
+        .confirm-actions .btn { min-width: 110px; }
+        .btn-danger { background: #ef4444; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+        .btn-danger:hover { background: #dc2626; }
+    </style>
+</head>
+
+<body>
+    <!-- ADMIN LAYOUT -->
+    <div id="admin-layout" class="view active fade-in">
+        <!-- SIDEBAR -->
+        <aside class="sidebar admin-sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo" style="text-decoration: none; color: white;">
+                    <img src="../assets/ICONO.png" alt="Icono" class="brand-icon" onerror="this.style.display='none'">
+                    <span>Cancha Libre</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="ph ph-squares-four"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="inventario.html" class="nav-item active">
+                            <i class="ph ph-cube"></i>
+                            Inventario (CRUD)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tickets.html" class="nav-item">
+                            <i class="ph ph-ticket"></i>
+                            Tickets de Reserva
+                        </a>
+                    </li>
+                    <li>
+                        <a href="configuracion.html" class="nav-item">
+                            <i class="ph ph-gear"></i>
+                            Configuración
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../login.html" class="logout-btn admin-logout-btn" id="admin-logout-btn">
+                    <i class="ph ph-sign-out"></i>
+                    Cerrar sesión
+                </a>
+                <a href="configuracion.html" class="user-info admin-user-info" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.8rem; padding: 4px; border-radius: 8px; transition: 0.2s;">
+                    <div class="avatar admin-avatar">AD</div>
+                    <div class="user-details">
+                        <span class="user-name">Admin</span>
+                        <span class="user-role">Complejo Norte</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h3>Panel de Control</h3>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- INVENTORY VIEW -->
+                <section id="admin-inventory-view" class="page-view active">
+                    <div class="section-header align-start" style="justify-content: space-between;">
+                        <div class="page-header mb-0">
+                            <h2>Gestión de Inventario y Activos</h2>
+                            <p>Administra todas las canchas, balones, petos y otros equipos del complejo.</p>
+                        </div>
+                        <div class="header-actions" style="display: flex; gap: 12px; align-items: center;">
+                            <div class="search-box" style="position: relative;">
+                                <i class="ph ph-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                                <input type="text" id="admin-inventory-search" placeholder="Buscar por nombre o categoría..." 
+                                       style="padding: 10px 12px 10px 38px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 0.9rem; width: 280px;">
+                            </div>
+                            <button class="btn btn-primary" id="open-add-modal"><i class="ph ph-plus"></i> Añadir Nuevo Activo</button>
+                        </div>
+                    </div>
+
+                    <div class="section-container mt-4">
+                        <div class="table-container">
+                            <table class="rentals-table full-width">
+                                <thead>
+                                    <tr>
+                                        <th>ID ACTIVO</th>
+                                        <th>CATEGORÍA</th>
+                                        <th>NOMBRE DEL ACTIVO</th>
+                                        <th>ESTADO</th>
+                                        <th>PRECIO (H)</th>
+                                        <th>ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-tbody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <div class="footer-logo">
+                            <img src="../assets/ICONO.png" alt="Logo">
+                            <span>Cancha Libre Admin</span>
+                        </div>
+                        <p class="copyright">&copy; 2026 Cancha Libre. Panel Administrativo.</p>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Documentación</a>
+                        <a href="#">Seguridad</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" class="social-icon"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="https://wa.me/573219749096" target="_blank" class="social-icon"><i class="ph ph-whatsapp-logo"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ADD INVENTORY MODAL -->
+    <div class="modal-overlay" id="add-inventory-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Añadir Nuevo Activo</h3>
+                <button class="close-modal" id="close-modal-btn">&times;</button>
+            </div>
+            <form id="add-inventory-form">
+                <div class="form-group">
+                    <label>Nombre del Activo</label>
+                    <input type="text" id="inv-name" required placeholder="Ej. Cancha Fútbol 5 Central">
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Categoría</label>
+                        <select id="inv-category" class="form-control" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;">
+                            <option value="Canchas">Canchas</option>
+                            <option value="Balones">Balones</option>
+                            <option value="Equipamiento">Equipamiento</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label>Precio por Hora ($)</label>
+                        <input type="number" id="inv-price" required placeholder="50000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Estado Inicial</label>
+                        <select id="inv-status" class="form-control" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Ocupado">Ocupado</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label>Ubicación</label>
+                        <input type="text" id="inv-location" required placeholder="Ej. Bloque Central">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Imagen del Activo</label>
+                    <div class="upload-zone" id="add-upload-zone">
+                        <input type="file" id="inv-image" accept="image/*">
+                        <div class="upload-zone-content">
+                            <i class="ph ph-cloud-arrow-up"></i>
+                            <p>Haz clic o arrastra una imagen aquí</p>
+                            <p class="upload-hint">PNG, JPG o WEBP · Máx. 5MB</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions right mt-4">
+                    <button type="button" class="btn btn-outline" id="cancel-modal-btn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Activo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT INVENTORY MODAL -->
+    <div class="modal-overlay" id="edit-inventory-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Activo</h3>
+                <button class="close-modal" id="close-edit-modal-btn">&times;</button>
+            </div>
+            <form id="edit-inventory-form">
+                <input type="hidden" id="edit-inv-id">
+                <input type="hidden" id="edit-inv-current-image">
+                <div class="form-group">
+                    <label>Nombre del Activo</label>
+                    <input type="text" id="edit-inv-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Categoría</label>
+                        <select id="edit-inv-category" class="form-control" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;">
+                            <option value="Canchas">Canchas</option>
+                            <option value="Balones">Balones</option>
+                            <option value="Equipamiento">Equipamiento</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label>Precio por Hora ($)</label>
+                        <input type="number" id="edit-inv-price" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Estado</label>
+                        <select id="edit-inv-status" class="form-control" required style="width:100%; padding: 10px; border-radius:8px; border:1px solid #ced4da;">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                            <option value="Ocupado">Ocupado</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label>Ubicación</label>
+                        <input type="text" id="edit-inv-location" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cambiar Imagen</label>
+                    <div class="upload-zone" id="edit-upload-zone">
+                        <input type="file" id="edit-inv-image" accept="image/*">
+                        <div class="upload-zone-content">
+                            <i class="ph ph-cloud-arrow-up"></i>
+                            <p>Haz clic o arrastra una nueva imagen</p>
+                            <p class="upload-hint">Deja vacío para mantener la imagen actual</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions right mt-4">
+                    <button type="button" class="btn btn-outline" id="cancel-edit-modal-btn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar Activo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE CONFIRM MODAL -->
+    <div class="modal-overlay confirm-modal" id="delete-confirm-modal">
+        <div class="modal-content">
+            <div class="confirm-icon">
+                <i class="ph ph-trash"></i>
+            </div>
+            <h3>¿Eliminar este activo?</h3>
+            <p>Esta acción no se puede deshacer. El activo será eliminado permanentemente del sistema.</p>
+            <input type="hidden" id="delete-target-id">
+            <div class="confirm-actions">
+                <button class="btn btn-outline" id="cancel-delete-btn">Cancelar</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Sí, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="../js/script.js"></script>
+</body>
+</html>
